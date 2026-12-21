@@ -1,0 +1,2117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preenal Plywood and Hardware Store</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            walnut: {
+              50: '#faf6f2',
+              100: '#f2e8dc',
+              200: '#e3cdb4',
+              300: '#d0ab84',
+              400: '#bc8856',
+              500: '#a66d3c',
+              600: '#8a552e',
+              700: '#6e4225',
+              800: '#53321e',
+              900: '#3a2216',
+              950: '#24140d',
+            },
+            brass: {
+              300: '#ebd296',
+              400: '#dfb966',
+              500: '#cfa042',
+              600: '#b3832c',
+              700: '#8f6422',
+            },
+            charcoal: {
+              800: '#23201e',
+              900: '#181513',
+              950: '#0f0d0c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle wood-grain inspired gradient & custom scrollbar */
+    .wood-hero-bg {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(207, 160, 66, 0.16), transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(166, 109, 60, 0.22), transparent 50%),
+        linear-gradient(135deg, #181513 0%, #2c1b12 52%, #1a1410 100%);
+    }
+    .brass-gradient {
+      background: linear-gradient(135deg, #ebd296 0%, #cfa042 50%, #b3832c 100%);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-walnut-50 text-charcoal-900 font-sans antialiased selection:bg-brass-400 selection:text-charcoal-950">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- ========================================================= -->
+  <!-- BUYER PORTAL VIEW                                         -->
+  <!-- ========================================================= -->
+  <div id="buyer-view" class="min-h-screen flex flex-col pb-24">
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-charcoal-950/95 backdrop-blur-md border-b border-brass-500/20 text-walnut-50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl brass-gradient flex items-center justify-center text-charcoal-950 font-serif font-bold text-xl shadow-md shrink-0">
+            P
+          </div>
+          <div class="truncate">
+            <h1 class="font-serif font-bold text-base sm:text-lg tracking-wide text-brass-300 truncate">
+              Preenal Plywood &amp; Hardware
+            </h1>
+            <p class="text-[11px] text-walnut-200/80 hidden sm:block">
+              Premium Plywood, Laminates &amp; Architectural Hardware
+            </p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            onclick="openEnquiryModal(null, null)"
+            class="px-3.5 py-2 rounded-xl brass-gradient text-charcoal-950 font-semibold text-xs sm:text-sm shadow hover:opacity-95 transition flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+            </svg>
+            <span>Call Store</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="wood-hero-bg text-walnut-50 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 relative z-10">
+        <div class="max-w-3xl">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brass-500/15 border border-brass-400/30 text-brass-300 text-xs font-medium mb-4">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Live Store Catalog &bull; Direct Wholesale &amp; Retail
+          </span>
+          <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-white">
+            Preenal Plywood and <span class="text-brass-400">Hardware Store</span>
+          </h2>
+          <p class="mt-4 text-sm sm:text-base text-walnut-200 leading-relaxed max-w-2xl">
+            Explore our curated range of BWP marine &amp; commercial plywood, designer laminates, soft-close hinges, heavy-duty locks, nuts, bolts, and carpentry adhesives. Select your exact size below for instant pricing and availability.
+          </p>
+
+          <!-- Direct Contact Pills in Hero -->
+          <div id="hero-phone-pills" class="mt-6 flex flex-wrap items-center gap-3">
+            <a
+              id="hero-call-1"
+              href="tel:+918104161519"
+              onclick="handleDirectCall(storePhones.primary)"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-walnut-900/80 border border-brass-500/40 text-brass-300 hover:bg-walnut-800 transition text-sm font-medium"
+            >
+              <svg class="w-4 h-4 text-brass-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+              </svg>
+              <span class="phone-primary-text">8104161519</span>
+            </a>
+            <a
+              id="hero-call-2"
+              href="tel:+916377256467"
+              onclick="handleDirectCall(storePhones.secondary)"
+              class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-walnut-900/80 border border-brass-500/40 text-brass-300 hover:bg-walnut-800 transition text-sm font-medium"
+            >
+              <svg class="w-4 h-4 text-brass-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+              </svg>
+              <span class="phone-secondary-text">6377256467</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Category Filter Bar -->
+    <main class="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      <div class="bg-white rounded-2xl border border-walnut-200 p-4 shadow-sm space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-walnut-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+            </svg>
+            <input
+              id="buyer-search-input"
+              type="text"
+              placeholder="Search plywood, hinges, locks, sizes (e.g. 18mm, M8)..."
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-walnut-50 border border-walnut-200 text-sm text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-brass-500"
+            />
+          </div>
+          <p id="catalog-count-label" class="text-xs font-medium text-walnut-600 shrink-0 text-right">
+            Loading catalog...
+          </p>
+        </div>
+
+        <!-- Category Pills -->
+        <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Dynamically rendered -->
+        </div>
+      </div>
+
+      <!-- Loading Skeleton -->
+      <div id="catalog-loading" class="py-12 text-center space-y-3">
+        <div class="w-9 h-9 border-4 border-brass-400 border-t-transparent rounded-full animate-spin mx-auto"></div>
+        <p class="text-sm text-walnut-600 font-medium">Loading live store inventory...</p>
+      </div>
+
+      <!-- Empty State -->
+      <div id="catalog-empty" class="hidden bg-white rounded-2xl border border-walnut-200 p-10 text-center space-y-3">
+        <p class="font-serif text-lg font-bold text-charcoal-900">No matching items found</p>
+        <p class="text-sm text-walnut-600">Try clearing your search or selecting a different category.</p>
+        <button
+          onclick="resetBuyerFilters()"
+          class="px-4 py-2 rounded-xl bg-charcoal-950 text-brass-300 text-xs font-semibold hover:bg-charcoal-800 transition"
+        >
+          Reset Filters
+        </button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="buyer-product-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Dynamically rendered -->
+      </div>
+    </main>
+
+    <!-- Footer (No Owner Portal Link for Security-in-Depth) -->
+    <footer class="bg-charcoal-950 text-walnut-200 border-t border-brass-500/20 mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+        <div class="text-center sm:text-left">
+          <p class="font-serif font-bold text-brass-300 text-base">Preenal Plywood and Hardware Store</p>
+          <p class="text-walnut-300/70 mt-1">Quality Plywood, Laminates, Hinges, Fasteners &amp; Architectural Hardware</p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+          <button onclick="copyPhoneNumber(storePhones.primary)" class="hover:text-brass-300 transition">
+            Tel: <span class="phone-primary-text">8104161519</span>
+          </button>
+          <span class="text-walnut-700">|</span>
+          <button onclick="copyPhoneNumber(storePhones.secondary)" class="hover:text-brass-300 transition">
+            Tel: <span class="phone-secondary-text">6377256467</span>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Persistent Sticky Live Action Bar (Buyer View) -->
+    <div class="fixed bottom-0 inset-x-0 z-40 bg-charcoal-950/95 backdrop-blur-md border-t border-brass-500/30 shadow-2xl">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2 sm:gap-4">
+        <div class="hidden md:flex items-center gap-2 text-walnut-200 text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          <span>Need bulk rates or custom sizes? Call us directly:</span>
+        </div>
+
+        <div class="flex items-center justify-between sm:justify-end gap-2 w-full md:w-auto">
+          <a
+            id="sticky-call-1"
+            href="tel:+918104161519"
+            onclick="handleDirectCall(storePhones.primary)"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-xl bg-walnut-800 hover:bg-walnut-700 text-brass-300 border border-brass-500/30 text-xs sm:text-sm font-semibold transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+            </svg>
+            <span class="phone-primary-text">8104161519</span>
+          </a>
+
+          <a
+            id="sticky-call-2"
+            href="tel:+916377256467"
+            onclick="handleDirectCall(storePhones.secondary)"
+            class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2.5 rounded-xl bg-walnut-800 hover:bg-walnut-700 text-brass-300 border border-brass-500/30 text-xs sm:text-sm font-semibold transition"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+            </svg>
+            <span class="phone-secondary-text">6377256467</span>
+          </a>
+
+          <button
+            onclick="copyPhoneNumber(storePhones.primary)"
+            title="Copy Store Number"
+            class="px-3 py-2.5 rounded-xl bg-charcoal-800 hover:bg-charcoal-900 text-walnut-200 border border-walnut-700 text-xs font-semibold transition shrink-0"
+          >
+            Copy
+          </button>
+
+          <button
+            onclick="openEnquiryModal(null, null)"
+            class="px-3.5 sm:px-5 py-2.5 rounded-xl brass-gradient text-charcoal-950 font-bold text-xs sm:text-sm shadow hover:opacity-95 transition shrink-0"
+          >
+            Enquire
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SECURE OWNER ADMIN PORTAL VIEW (#owner or ?portal=owner)  -->
+  <!-- ========================================================= -->
+  <div id="owner-view" class="hidden min-h-screen bg-walnut-50 flex flex-col">
+    <!-- Owner Top Bar -->
+    <header class="sticky top-0 z-30 bg-charcoal-950 text-walnut-50 border-b border-brass-500/30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl brass-gradient flex items-center justify-center text-charcoal-950 font-serif font-bold text-lg shrink-0">
+            P
+          </div>
+          <div class="truncate">
+            <h1 class="font-serif font-bold text-base sm:text-lg text-brass-300 truncate">Owner Admin Portal</h1>
+            <p class="text-[11px] text-walnut-300 hidden sm:block">Preenal Plywood and Hardware Store</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a
+            href="#buyer"
+            onclick="navigateToPortal('buyer'); return false;"
+            class="px-3 py-2 rounded-xl bg-walnut-900 hover:bg-walnut-800 border border-brass-500/30 text-brass-300 text-xs sm:text-sm font-medium transition"
+          >
+            View Storefront
+          </a>
+          <button
+            id="owner-logout-btn"
+            onclick="logoutOwner()"
+            class="hidden px-3 py-2 rounded-xl bg-red-950/70 hover:bg-red-900 text-red-200 border border-red-700/40 text-xs sm:text-sm font-medium transition"
+          >
+            Sign Out
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Owner Auth Loading Spinner -->
+    <section id="owner-auth-loading" class="hidden flex-1 flex items-center justify-center p-4">
+      <div class="text-center space-y-3">
+        <div class="w-10 h-10 border-4 border-brass-400 border-t-transparent rounded-full animate-spin mx-auto"></div>
+        <p class="text-sm text-walnut-700 font-medium">Verifying store security configuration...</p>
+      </div>
+    </section>
+
+    <!-- ONE-TIME OWNER SETUP SCREEN (Shown only if ownerInitialized !== true) -->
+    <section id="owner-setup-screen" class="hidden flex-1 flex items-center justify-center p-4">
+      <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-walnut-200 overflow-hidden">
+        <div class="wood-hero-bg p-6 text-center">
+          <div class="w-12 h-12 rounded-2xl brass-gradient text-charcoal-950 font-serif font-bold text-2xl flex items-center justify-center mx-auto shadow-lg">
+            P
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-white mt-3">First-Time Owner Setup</h2>
+          <p class="text-xs text-walnut-200 mt-1">Create your permanent admin credentials</p>
+        </div>
+
+        <form id="owner-setup-form" class="p-6 space-y-4">
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-start gap-2">
+            <svg class="w-4 h-4 shrink-0 mt-0.5 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+            </svg>
+            <span>Once you register this owner account, public registration is <strong>permanently disabled</strong>. Public enquiry numbers alone cannot grant access.</span>
+          </div>
+
+          <div>
+            <label for="setup-identifier-input" class="block text-xs font-semibold uppercase tracking-wider text-walnut-700 mb-1.5">
+              Owner Mobile Number or Email *
+            </label>
+            <input
+              id="setup-identifier-input"
+              type="text"
+              placeholder="e.g. 9876543210 or owner@example.com"
+              required
+              class="w-full px-4 py-2.5 rounded-xl bg-walnut-50 border border-walnut-300 text-charcoal-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brass-500"
+            />
+          </div>
+
+          <div>
+            <label for="setup-password-input" class="block text-xs font-semibold uppercase tracking-wider text-walnut-700 mb-1.5">
+              Create Secret Password (min 8 chars) *
+            </label>
+            <div class="relative">
+              <input
+                id="setup-password-input"
+                type="password"
+                minlength="8"
+                placeholder="Enter a strong password"
+                required
+                class="w-full pl-4 pr-11 py-2.5 rounded-xl bg-walnut-50 border border-walnut-300 text-charcoal-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brass-500"
+              />
+              <button type="button" onclick="togglePasswordVisibility('setup-password-input', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-walnut-500 hover:text-charcoal-900 text-xs font-semibold">
+                Show
+              </button>
+            </div>
+            <!-- Password Strength Bar -->
+            <div class="mt-2">
+              <div class="h-1.5 w-full bg-walnut-100 rounded-full overflow-hidden">
+                <div id="setup-strength-bar" class="h-full w-0 transition-all duration-300 rounded-full"></div>
+              </div>
+              <p id="setup-strength-text" class="text-[11px] text-walnut-500 mt-1">Use 8+ characters with numbers &amp; symbols</p>
+            </div>
+          </div>
+
+          <div>
+            <label for="setup-confirm-input" class="block text-xs font-semibold uppercase tracking-wider text-walnut-700 mb-1.5">
+              Confirm Secret Password *
+            </label>
+            <input
+              id="setup-confirm-input"
+              type="password"
+              minlength="8"
+              placeholder="Re-enter your password"
+              required
+              class="w-full px-4 py-2.5 rounded-xl bg-walnut-50 border border-walnut-300 text-charcoal-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brass-500"
+            />
+          </div>
+
+          <p id="owner-setup-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+          <button
+            type="submit"
+            id="owner-setup-submit-btn"
+            class="w-full py-3 rounded-xl brass-gradient text-charcoal-950 font-bold text-sm shadow-md hover:opacity-95 transition"
+          >
+            Complete One-Time Owner Setup
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- SECURE OWNER LOGIN SCREEN -->
+    <section id="owner-login-screen" class="hidden flex-1 flex items-center justify-center p-4">
+      <div class="w-full max-w-md bg-white rounded-2xl shadow-xl border border-walnut-200 overflow-hidden">
+        <div class="wood-hero-bg p-6 text-center">
+          <div class="w-12 h-12 rounded-2xl brass-gradient text-charcoal-950 font-serif font-bold text-2xl flex items-center justify-center mx-auto shadow-lg">
+            P
+          </div>
+          <h2 class="font-serif text-2xl font-bold text-white mt-3">Secure Owner Sign In</h2>
+          <p class="text-xs text-walnut-200 mt-1">Password-protected inventory &amp; store settings</p>
+        </div>
+
+        <form id="owner-login-form" class="p-6 space-y-4">
+          <!-- Security Badge -->
+          <div class="p-3 rounded-xl bg-walnut-50 border border-walnut-200 text-xs text-walnut-700 flex items-start gap-2">
+            <svg class="w-4 h-4 shrink-0 mt-0.5 text-brass-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+            </svg>
+            <span><strong>Protected Access:</strong> Public enquiry numbers alone do not grant access. Both your registered ID and secret password are required.</span>
+          </div>
+
+          <div>
+            <label for="owner-identifier-input" class="block text-xs font-semibold uppercase tracking-wider text-walnut-700 mb-1.5">
+              Registered Mobile Number or Email
+            </label>
+            <input
+              id="owner-identifier-input"
+              type="text"
+              placeholder="Enter registered mobile or email"
+              required
+              class="w-full px-4 py-2.5 rounded-xl bg-walnut-50 border border-walnut-300 text-charcoal-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brass-500"
+            />
+          </div>
+
+          <div>
+            <label for="owner-password-input" class="block text-xs font-semibold uppercase tracking-wider text-walnut-700 mb-1.5">
+              Secret Password
+            </label>
+            <div class="relative">
+              <input
+                id="owner-password-input"
+                type="password"
+                placeholder="Enter your secret password"
+                required
+                class="w-full pl-4 pr-11 py-2.5 rounded-xl bg-walnut-50 border border-walnut-300 text-charcoal-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brass-500"
+              />
+              <button type="button" onclick="togglePasswordVisibility('owner-password-input', this)" class="absolute right-3 top-1/2 -translate-y-1/2 text-walnut-500 hover:text-charcoal-900 text-xs font-semibold">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <!-- Brute-Force Lockout Banner -->
+          <div id="owner-lockout-banner" class="hidden text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-300 rounded-xl px-3 py-2.5 text-center">
+            Too many failed attempts. Try again in <span id="lockout-countdown">60</span>s.
+          </div>
+
+          <p id="owner-login-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+          <button
+            type="submit"
+            id="owner-login-submit-btn"
+            class="w-full py-3 rounded-xl brass-gradient text-charcoal-950 font-bold text-sm shadow-md hover:opacity-95 transition disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            Sign In to Owner Dashboard
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- AUTHENTICATED OWNER DASHBOARD SCREEN -->
+    <main id="owner-dashboard-screen" class="hidden max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+      <!-- Shareable Links & Quick Actions -->
+      <div class="bg-white rounded-2xl border border-walnut-200 p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+        <div>
+          <h2 class="font-serif text-xl font-bold text-charcoal-900">Owner Control Center</h2>
+          <p class="text-xs sm:text-sm text-walnut-600 mt-0.5">
+            Signed in as <span id="owner-signed-in-id" class="font-semibold text-charcoal-900"></span> &bull; Live Firebase Sync
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+          <button
+            onclick="copyPortalLink('buyer')"
+            class="px-3.5 py-2 rounded-xl bg-walnut-100 hover:bg-walnut-200 text-walnut-900 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244" />
+            </svg>
+            Copy Buyer Link
+          </button>
+          <button
+            onclick="copyPortalLink('owner')"
+            class="px-3.5 py-2 rounded-xl bg-walnut-100 hover:bg-walnut-200 text-walnut-900 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+            </svg>
+            Copy Private Owner Link
+          </button>
+          <button
+            onclick="openProductModal(null)"
+            class="px-4 py-2 rounded-xl brass-gradient text-charcoal-950 font-bold text-xs sm:text-sm shadow hover:opacity-95 transition flex items-center gap-1.5 ml-auto sm:ml-0"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            Add Product
+          </button>
+        </div>
+      </div>
+
+      <!-- Dashboard Tabs -->
+      <div class="flex items-center gap-2 border-b border-walnut-200 pb-2">
+        <button
+          id="tab-btn-inventory"
+          onclick="switchOwnerTab('inventory')"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-charcoal-950 text-brass-300 transition"
+        >
+          Inventory Management
+        </button>
+        <button
+          id="tab-btn-settings"
+          onclick="switchOwnerTab('settings')"
+          class="px-4 py-2 rounded-xl text-sm font-semibold bg-walnut-100 text-walnut-800 hover:bg-walnut-200 transition"
+        >
+          Security &amp; Settings
+        </button>
+      </div>
+
+      <!-- TAB 1: INVENTORY MANAGEMENT -->
+      <div id="owner-tab-inventory" class="space-y-6">
+        <!-- Stats Row -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="bg-white rounded-2xl border border-walnut-200 p-4">
+            <p class="text-xs text-walnut-600 font-medium">Total Products</p>
+            <p id="stat-total-products" class="text-2xl font-bold text-charcoal-900 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-walnut-200 p-4">
+            <p class="text-xs text-walnut-600 font-medium">Size Subcategories</p>
+            <p id="stat-total-sizes" class="text-2xl font-bold text-charcoal-900 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-walnut-200 p-4">
+            <p class="text-xs text-emerald-700 font-medium">In-Stock Variants</p>
+            <p id="stat-instock-sizes" class="text-2xl font-bold text-emerald-700 mt-1">0</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-walnut-200 p-4">
+            <p class="text-xs text-amber-700 font-medium">Out-of-Stock Variants</p>
+            <p id="stat-outstock-sizes" class="text-2xl font-bold text-amber-700 mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Owner Search Filter -->
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+          <input
+            id="owner-search-input"
+            type="text"
+            placeholder="Filter inventory by name, category, or size..."
+            class="w-full sm:max-w-md px-4 py-2.5 rounded-xl bg-white border border-walnut-200 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500"
+          />
+          <span id="sync-status-badge" class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-full self-start sm:self-auto">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            Live Sync Active
+          </span>
+        </div>
+
+        <!-- Owner Product List -->
+        <div id="owner-product-list" class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Dynamically rendered -->
+        </div>
+      </div>
+
+      <!-- TAB 2: SECURITY & SETTINGS -->
+      <div id="owner-tab-settings" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Public Enquiry Phone Numbers Settings -->
+        <div class="bg-white rounded-2xl border border-walnut-200 p-6 shadow-sm space-y-4">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-charcoal-900">Public Enquiry Phone Numbers</h3>
+            <p class="text-xs text-walnut-600 mt-1">
+              Update the phone numbers displayed to customers on the storefront. These are completely separate from your admin login credentials.
+            </p>
+          </div>
+
+          <form id="settings-phones-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase text-walnut-700 mb-1">Primary Enquiry Number</label>
+              <input
+                id="setting-phone-primary"
+                type="tel"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-walnut-50 border border-walnut-200 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-walnut-700 mb-1">Secondary Enquiry Number</label>
+              <input
+                id="setting-phone-secondary"
+                type="tel"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-walnut-50 border border-walnut-200 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500"
+              />
+            </div>
+            <button
+              type="submit"
+              class="px-5 py-2.5 rounded-xl brass-gradient text-charcoal-950 font-bold text-sm shadow hover:opacity-95 transition"
+            >
+              Save Enquiry Numbers
+            </button>
+          </form>
+        </div>
+
+        <!-- Change Owner Password -->
+        <div class="bg-white rounded-2xl border border-walnut-200 p-6 shadow-sm space-y-4">
+          <div>
+            <h3 class="font-serif text-lg font-bold text-charcoal-900">Change Owner Password</h3>
+            <p class="text-xs text-walnut-600 mt-1">
+              Re-authenticate with your current password to set a new secret password (minimum 8 characters).
+            </p>
+          </div>
+
+          <form id="settings-password-form" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase text-walnut-700 mb-1">Current Password</label>
+              <input
+                id="current-password-input"
+                type="password"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-walnut-50 border border-walnut-200 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-walnut-700 mb-1">New Password (min 8 chars)</label>
+              <input
+                id="new-password-input"
+                type="password"
+                minlength="8"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-walnut-50 border border-walnut-200 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500"
+              />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase text-walnut-700 mb-1">Confirm New Password</label>
+              <input
+                id="confirm-new-password-input"
+                type="password"
+                minlength="8"
+                required
+                class="w-full px-3.5 py-2.5 rounded-xl bg-walnut-50 border border-walnut-200 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500"
+              />
+            </div>
+            <p id="password-change-error" class="hidden text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+            <div class="flex items-center justify-between pt-2">
+              <button
+                type="submit"
+                class="px-5 py-2.5 rounded-xl bg-charcoal-950 text-brass-300 font-bold text-sm hover:bg-charcoal-800 transition"
+              >
+                Update Password
+              </button>
+              <button
+                type="button"
+                onclick="logoutOwner()"
+                class="px-4 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 text-sm font-semibold transition"
+              >
+                Sign Out
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- QUICK ENQUIRY / CALL MODAL (BUYER VIEW)                   -->
+  <!-- ========================================================= -->
+  <div id="enquiry-modal" class="hidden fixed inset-0 z-50 bg-charcoal-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-walnut-200 overflow-hidden">
+      <div class="wood-hero-bg p-5 flex items-start justify-between gap-3">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-brass-300">Direct Store Enquiry</h3>
+          <p id="enquiry-item-subtitle" class="text-xs text-walnut-200 mt-1">Preenal Plywood and Hardware Store</p>
+        </div>
+        <button onclick="closeEnquiryModal()" class="text-walnut-200 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-4">
+        <div id="enquiry-selected-box" class="hidden bg-walnut-50 border border-walnut-200 rounded-xl p-3 text-sm flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs text-walnut-600 font-medium">Selected Item</p>
+            <p id="enquiry-selected-text" class="font-semibold text-charcoal-900 mt-0.5"></p>
+          </div>
+          <button
+            onclick="copyEnquiryDetails()"
+            class="px-3 py-1.5 rounded-lg bg-white border border-walnut-300 text-walnut-800 hover:bg-walnut-100 text-xs font-semibold transition shrink-0"
+          >
+            Copy Details
+          </button>
+        </div>
+
+        <p class="text-xs text-walnut-600">
+          Tap a number below to call directly from your phone, or copy the number to your clipboard on desktop.
+        </p>
+
+        <!-- Contact 1 -->
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-walnut-50 border border-walnut-200">
+          <div>
+            <p class="text-xs text-walnut-600">Primary Store Line</p>
+            <p class="text-base font-bold text-charcoal-900 tracking-wide phone-primary-text">8104161519</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              onclick="copyPhoneNumber(storePhones.primary)"
+              class="px-3 py-2 rounded-lg bg-white border border-walnut-300 text-walnut-800 hover:bg-walnut-100 text-xs font-semibold transition"
+            >
+              Copy
+            </button>
+            <a
+              id="modal-call-1"
+              href="tel:+918104161519"
+              onclick="handleDirectCall(storePhones.primary)"
+              class="px-3.5 py-2 rounded-lg brass-gradient text-charcoal-950 font-bold text-xs shadow hover:opacity-95 transition"
+            >
+              Call Now
+            </a>
+          </div>
+        </div>
+
+        <!-- Contact 2 -->
+        <div class="flex items-center justify-between gap-2 p-3 rounded-xl bg-walnut-50 border border-walnut-200">
+          <div>
+            <p class="text-xs text-walnut-600">Secondary Store Line</p>
+            <p class="text-base font-bold text-charcoal-900 tracking-wide phone-secondary-text">6377256467</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              onclick="copyPhoneNumber(storePhones.secondary)"
+              class="px-3 py-2 rounded-lg bg-white border border-walnut-300 text-walnut-800 hover:bg-walnut-100 text-xs font-semibold transition"
+            >
+              Copy
+            </button>
+            <a
+              id="modal-call-2"
+              href="tel:+916377256467"
+              onclick="handleDirectCall(storePhones.secondary)"
+              class="px-3.5 py-2 rounded-lg brass-gradient text-charcoal-950 font-bold text-xs shadow hover:opacity-95 transition"
+            >
+              Call Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- ADD / EDIT PRODUCT MODAL (OWNER VIEW)                     -->
+  <!-- ========================================================= -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 bg-charcoal-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-walnut-200 overflow-hidden my-auto">
+      <div class="wood-hero-bg p-5 flex items-center justify-between gap-3">
+        <h3 id="product-modal-title" class="font-serif text-xl font-bold text-brass-300">Add New Product</h3>
+        <button type="button" onclick="closeProductModal()" class="text-walnut-200 hover:text-white p-1 rounded-lg">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="product-form" class="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
+        <input type="hidden" id="edit-product-id" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="prod-name" class="block text-xs font-semibold uppercase text-walnut-700 mb-1">Product Name *</label>
+            <input
+              id="prod-name"
+              type="text"
+              required
+              placeholder="e.g. BWP Marine Plywood"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-walnut-50 border border-walnut-200 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500"
+            />
+          </div>
+          <div>
+            <label for="prod-category" class="block text-xs font-semibold uppercase text-walnut-700 mb-1">Category *</label>
+            <select
+              id="prod-category"
+              required
+              class="w-full px-3.5 py-2.5 rounded-xl bg-walnut-50 border border-walnut-200 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500"
+            >
+              <option value="Plywood">Plywood</option>
+              <option value="Hinges">Hinges</option>
+              <option value="Nuts & Bolts">Nuts &amp; Bolts</option>
+              <option value="Locks & Handles">Locks &amp; Handles</option>
+              <option value="Adhesives & Fittings">Adhesives &amp; Fittings</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="prod-description" class="block text-xs font-semibold uppercase text-walnut-700 mb-1">Description</label>
+          <textarea
+            id="prod-description"
+            rows="2"
+            placeholder="Brief description of material, grade, or finish..."
+            class="w-full px-3.5 py-2 rounded-xl bg-walnut-50 border border-walnut-200 text-sm focus:outline-none focus:ring-2 focus:ring-brass-500"
+          ></textarea>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label class="block text-xs font-semibold uppercase text-walnut-700">Size Subcategories &amp; Pricing *</label>
+            <button
+              type="button"
+              onclick="addSizeRow()"
+              class="px-3 py-1 rounded-lg bg-walnut-100 hover:bg-walnut-200 text-walnut-900 text-xs font-semibold transition"
+            >
+              + Add Size
+            </button>
+          </div>
+          <div id="size-rows-container" class="space-y-2">
+            <!-- Dynamically populated size rows -->
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-walnut-100">
+          <button
+            type="button"
+            onclick="closeProductModal()"
+            class="px-4 py-2.5 rounded-xl bg-walnut-100 hover:bg-walnut-200 text-walnut-800 text-sm font-semibold transition"
+          >
+            Cancel
+          </button>
+          <button
+            type="submit"
+            class="px-5 py-2.5 rounded-xl brass-gradient text-charcoal-950 font-bold text-sm shadow hover:opacity-95 transition"
+          >
+            Save Product
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- DELETE CONFIRMATION MODAL (OWNER VIEW)                    -->
+  <!-- ========================================================= -->
+  <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-charcoal-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full shadow-2xl border border-walnut-200 p-6 space-y-4">
+      <h3 class="font-serif text-lg font-bold text-charcoal-900">Confirm Deletion</h3>
+      <p id="delete-modal-text" class="text-sm text-walnut-600"></p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button
+          type="button"
+          onclick="closeDeleteModal()"
+          class="px-4 py-2 rounded-xl bg-walnut-100 hover:bg-walnut-200 text-walnut-800 text-sm font-semibold transition"
+        >
+          Cancel
+        </button>
+        <button
+          type="button"
+          id="confirm-delete-btn"
+          class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold transition"
+        >
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- APPLICATION LOGIC + FIREBASE AUTH & FIRESTORE             -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithCustomToken,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      updatePassword,
+      EmailAuthProvider,
+      reauthenticateWithCredential
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ===========================================================
+    // CONSTANTS & DEFAULT SEED INVENTORY
+    // ===========================================================
+    const CATEGORIES = ['All', 'Plywood', 'Hinges', 'Nuts & Bolts', 'Locks & Handles', 'Adhesives & Fittings'];
+
+    const DEFAULT_PRODUCTS = [
+      {
+        name: 'BWP Marine Grade Plywood',
+        category: 'Plywood',
+        description: 'Boiling Water Proof hardwood core plywood, termite & borer resistant. Ideal for kitchens and heavy furniture.',
+        sizes: [
+          { label: '6mm', price: 950, inStock: true },
+          { label: '12mm', price: 1650, inStock: true },
+          { label: '18mm', price: 2350, inStock: true },
+          { label: '19mm', price: 2550, inStock: true }
+        ]
+      },
+      {
+        name: 'Commercial MR Grade Plywood',
+        category: 'Plywood',
+        description: 'Moisture-resistant calibrated plywood with smooth veneer face for wardrobes, partitions, and paneling.',
+        sizes: [
+          { label: '6mm', price: 720, inStock: true },
+          { label: '12mm', price: 1280, inStock: true },
+          { label: '18mm', price: 1850, inStock: true }
+        ]
+      },
+      {
+        name: 'SS 304 Hydraulic Soft-Close Hinges',
+        category: 'Hinges',
+        description: 'Rust-proof stainless steel cabinet & door hinges with smooth hydraulic damping mechanism.',
+        sizes: [
+          { label: '3-inch', price: 140, inStock: true },
+          { label: '4-inch', price: 185, inStock: true },
+          { label: '5-inch', price: 240, inStock: true },
+          { label: '6-inch Soft-Close', price: 320, inStock: true }
+        ]
+      },
+      {
+        name: 'High-Tensile Hex Nuts & Bolts',
+        category: 'Nuts & Bolts',
+        description: 'Zinc-plated steel hex bolts with matching nuts and washers for structural and carpentry joints.',
+        sizes: [
+          { label: 'M6 (Box/50)', price: 180, inStock: true },
+          { label: 'M8 (Box/50)', price: 260, inStock: true },
+          { label: 'M10 (Box/25)', price: 310, inStock: true },
+          { label: 'M12 (Box/25)', price: 420, inStock: false }
+        ]
+      },
+      {
+        name: 'Antique Brass Mortise Door Lock',
+        category: 'Locks & Handles',
+        description: 'Brushed antique brass handle set with 3-lever security cylinder and computerized keys.',
+        sizes: [
+          { label: 'Standard', price: 1150, inStock: true },
+          { label: 'Heavy Duty', price: 1680, inStock: true }
+        ]
+      },
+      {
+        name: 'Waterproof Wood Adhesive & Laminates',
+        category: 'Adhesives & Fittings',
+        description: 'High-bond synthetic resin adhesive for plywood-to-laminate pressing and edge banding.',
+        sizes: [
+          { label: '1 kg Pack', price: 290, inStock: true },
+          { label: '5 kg Bucket', price: 1320, inStock: true },
+          { label: '1mm Laminate Sheet', price: 1180, inStock: true }
+        ]
+      }
+    ];
+
+    // ===========================================================
+    // APPLICATION STATE
+    // ===========================================================
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let useFirestore = false;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'preenal-plywood-store';
+
+    let products = [];
+    let selectedSizeIndexByProduct = {};
+    let activeCategory = 'All';
+    let buyerSearchQuery = '';
+    let ownerSearchQuery = '';
+    let currentEnquiryText = '';
+
+    // Public enquiry phone numbers (decoupled from auth)
+    window.storePhones = {
+      primary: '8104161519',
+      secondary: '6377256467'
+    };
+
+    // Security & Owner Auth State
+    let securityConfigLoaded = false;
+    let ownerInitialized = false;
+    let registeredOwnerUid = null;
+    let isOwnerAuthenticated = false;
+    let signedInOwnerDisplay = '';
+    let pendingDeleteId = null;
+
+    // Brute-force protection state
+    let failedLoginAttempts = 0;
+    let lockoutUntil = 0;
+    let lockoutTimerId = null;
+
+    // ===========================================================
+    // IDENTIFIER NORMALIZATION (Mobile -> Email mapping)
+    // ===========================================================
+    function normalizeIdentifierToEmail(input) {
+      const trimmed = String(input || '').trim().toLowerCase();
+      if (trimmed.includes('@')) {
+        return trimmed;
+      }
+      const digits = trimmed.replace(/\D/g, '');
+      const cleanDigits = digits.length > 10 ? digits.slice(-10) : digits;
+      if (cleanDigits.length < 7) {
+        return null;
+      }
+      return `${cleanDigits}@owner.preenal.app`;
+    }
+
+    // ===========================================================
+    // FIREBASE INITIALIZATION (STRICT RULES 1, 2, 3)
+    // ===========================================================
+    async function initFirebase() {
+      try {
+        if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+          const firebaseConfig = JSON.parse(__firebase_config);
+          const app = initializeApp(firebaseConfig);
+          db = getFirestore(app);
+          auth = getAuth(app);
+
+          // RULE 3: Authenticate FIRST before any Firestore operation
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } else {
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+
+          useFirestore = true;
+          await loadSecurityAndSettings();
+          await seedDefaultProductsIfEmpty();
+          subscribeToProducts();
+          subscribeToPhoneSettings();
+          return;
+        }
+      } catch (err) {
+        console.error('Firebase init fallback to in-memory:', err);
+      }
+
+      // Fallback in-memory mode if environment config is absent
+      useFirestore = false;
+      securityConfigLoaded = true;
+      ownerInitialized = false;
+      products = DEFAULT_PRODUCTS.map((p, idx) => ({
+        ...p,
+        id: 'local-' + (idx + 1),
+        createdAt: Date.now() - idx * 1000
+      }));
+      document.getElementById('sync-status-badge').innerHTML =
+        '<span class="w-2 h-2 rounded-full bg-amber-500"></span> Local Session Mode';
+      renderAllViews();
+      updateOwnerAuthUI();
+    }
+
+    // RULE 1: Strict public data paths
+    function getProductsCollectionRef() {
+      return collection(db, 'artifacts', appId, 'public', 'data', 'products');
+    }
+    function getSecurityDocRef() {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'store_config', 'security');
+    }
+    function getSettingsDocRef() {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'store_config', 'settings');
+    }
+
+    async function loadSecurityAndSettings() {
+      if (!currentUser || !useFirestore) return;
+      try {
+        const secSnap = await getDoc(getSecurityDocRef());
+        if (secSnap.exists() && secSnap.data().ownerInitialized === true) {
+          ownerInitialized = true;
+          registeredOwnerUid = secSnap.data().ownerUid || null;
+        } else {
+          ownerInitialized = false;
+          registeredOwnerUid = null;
+        }
+      } catch (err) {
+        console.error('Error loading security config:', err);
+      }
+      securityConfigLoaded = true;
+      updateOwnerAuthUI();
+    }
+
+    function subscribeToPhoneSettings() {
+      if (!currentUser || !useFirestore) return;
+      onSnapshot(
+        getSettingsDocRef(),
+        (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            if (data.primaryPhone) window.storePhones.primary = data.primaryPhone;
+            if (data.secondaryPhone) window.storePhones.secondary = data.secondaryPhone;
+            syncPhoneUI();
+          }
+        },
+        (err) => console.error('Phone settings listener error:', err)
+      );
+    }
+
+    function syncPhoneUI() {
+      const p1 = window.storePhones.primary;
+      const p2 = window.storePhones.secondary;
+
+      document.querySelectorAll('.phone-primary-text').forEach((el) => (el.textContent = p1));
+      document.querySelectorAll('.phone-secondary-text').forEach((el) => (el.textContent = p2));
+
+      ['hero-call-1', 'sticky-call-1', 'modal-call-1'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = `tel:+91${p1.replace(/\D/g, '')}`;
+      });
+      ['hero-call-2', 'sticky-call-2', 'modal-call-2'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = `tel:+91${p2.replace(/\D/g, '')}`;
+      });
+
+      const input1 = document.getElementById('setting-phone-primary');
+      const input2 = document.getElementById('setting-phone-secondary');
+      if (input1) input1.value = p1;
+      if (input2) input2.value = p2;
+    }
+
+    async function seedDefaultProductsIfEmpty() {
+      if (!currentUser || !useFirestore) return;
+      try {
+        const snap = await getDocs(getProductsCollectionRef());
+        if (snap.empty) {
+          for (const item of DEFAULT_PRODUCTS) {
+            await addDoc(getProductsCollectionRef(), {
+              ...item,
+              createdAt: Date.now()
+            });
+          }
+        }
+      } catch (err) {
+        console.error('Error seeding products:', err);
+      }
+    }
+
+    function subscribeToProducts() {
+      if (!currentUser || !useFirestore) return;
+      // RULE 2: Simple collection query, sort/filter in memory
+      onSnapshot(
+        getProductsCollectionRef(),
+        (snapshot) => {
+          products = snapshot.docs
+            .map((d) => ({ id: d.id, ...d.data() }))
+            .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          renderAllViews();
+        },
+        (error) => {
+          console.error('Firestore listener error:', error);
+          showToast('Connection issue loading live inventory.', 'error');
+        }
+      );
+    }
+
+    // ===========================================================
+    // ROUTING: SEPARATE BUYER (#buyer) & OWNER (#owner) PORTALS
+    // ===========================================================
+    function detectPortalFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const hash = window.location.hash.toLowerCase();
+      if (params.get('portal') === 'owner' || hash === '#owner') {
+        return 'owner';
+      }
+      return 'buyer';
+    }
+
+    function applyPortalView() {
+      const portal = detectPortalFromURL();
+      const buyerView = document.getElementById('buyer-view');
+      const ownerView = document.getElementById('owner-view');
+
+      if (portal === 'owner') {
+        buyerView.classList.add('hidden');
+        ownerView.classList.remove('hidden');
+        updateOwnerAuthUI();
+      } else {
+        ownerView.classList.add('hidden');
+        buyerView.classList.remove('hidden');
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.navigateToPortal = function (portal) {
+      window.location.hash = portal === 'owner' ? '#owner' : '#buyer';
+      applyPortalView();
+    };
+
+    window.addEventListener('hashchange', applyPortalView);
+
+    // ===========================================================
+    // CLIPBOARD & TOAST UTILITIES
+    // ===========================================================
+    function copyTextFallback(text) {
+      const textarea = document.createElement('textarea');
+      textarea.value = text;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        return true;
+      } catch (e) {
+        document.body.removeChild(textarea);
+        return false;
+      }
+    }
+
+    window.showToast = function (message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors =
+        type === 'error'
+          ? 'bg-red-900 text-red-50 border-red-700'
+          : 'bg-charcoal-950 text-brass-300 border-brass-500/40';
+      toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium transition-all duration-300 ${colors}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-6px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    };
+
+    window.copyPhoneNumber = function (num) {
+      if (copyTextFallback(num)) {
+        showToast(`Copied ${num} to clipboard!`);
+      } else {
+        showToast(`Call us at ${num}`);
+      }
+    };
+
+    window.handleDirectCall = function (num) {
+      copyTextFallback(num);
+      showToast(`Dialing ${num}... (also copied to clipboard)`);
+    };
+
+    window.copyPortalLink = function (portal) {
+      const base = window.location.href.split('#')[0].split('?')[0];
+      const url = `${base}#${portal}`;
+      if (copyTextFallback(url)) {
+        showToast(`${portal === 'owner' ? 'Private Owner' : 'Buyer'} link copied!`);
+      }
+    };
+
+    window.copyEnquiryDetails = function () {
+      const details = `Enquiry for Preenal Plywood & Hardware Store:\nItem: ${currentEnquiryText}\nStore Contacts: ${window.storePhones.primary} / ${window.storePhones.secondary}`;
+      if (copyTextFallback(details)) {
+        showToast('Enquiry details copied to clipboard!');
+      }
+    };
+
+    window.togglePasswordVisibility = function (inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = 'Hide';
+      } else {
+        input.type = 'password';
+        btn.textContent = 'Show';
+      }
+    };
+
+    // Password strength meter for First-Time Setup
+    document.getElementById('setup-password-input').addEventListener('input', (e) => {
+      const val = e.target.value;
+      const bar = document.getElementById('setup-strength-bar');
+      const txt = document.getElementById('setup-strength-text');
+      let score = 0;
+      if (val.length >= 8) score++;
+      if (/[A-Z]/.test(val) && /[a-z]/.test(val)) score++;
+      if (/\d/.test(val)) score++;
+      if (/[^A-Za-z0-9]/.test(val)) score++;
+
+      const levels = [
+        { w: '0%', cls: 'bg-walnut-200', label: 'Use 8+ characters with numbers & symbols' },
+        { w: '25%', cls: 'bg-red-500', label: 'Weak password' },
+        { w: '50%', cls: 'bg-amber-500', label: 'Fair password' },
+        { w: '75%', cls: 'bg-emerald-500', label: 'Good password' },
+        { w: '100%', cls: 'bg-emerald-600', label: 'Strong password' }
+      ];
+      const lvl = val.length === 0 ? levels[0] : levels[Math.max(1, score)];
+      bar.style.width = lvl.w;
+      bar.className = `h-full transition-all duration-300 rounded-full ${lvl.cls}`;
+      txt.textContent = lvl.label;
+    });
+
+    // ===========================================================
+    // CATEGORY SVG ICON HELPER & BUYER CATALOG
+    // ===========================================================
+    function getCategorySVG(category) {
+      switch (category) {
+        case 'Plywood':
+          return `<svg class="w-8 h-8 text-brass-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" /></svg>`;
+        case 'Hinges':
+          return `<svg class="w-8 h-8 text-brass-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 4.5v15m6-15v15M4.5 7.5h15m-15 9h15" /></svg>`;
+        case 'Nuts & Bolts':
+          return `<svg class="w-8 h-8 text-brass-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085" /></svg>`;
+        case 'Locks & Handles':
+          return `<svg class="w-8 h-8 text-brass-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" /></svg>`;
+        default:
+          return `<svg class="w-8 h-8 text-brass-400" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 7.5l-9-5.25L3 7.5m18 0l-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9" /></svg>`;
+      }
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('category-pills');
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const isActive = activeCategory === cat;
+        return `
+          <button
+            onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+              isActive
+                ? 'bg-charcoal-950 text-brass-300 shadow'
+                : 'bg-walnut-100 text-walnut-800 hover:bg-walnut-200'
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    window.selectCategory = function (cat) {
+      activeCategory = cat;
+      renderCategoryPills();
+      renderBuyerCatalog();
+    };
+
+    window.resetBuyerFilters = function () {
+      activeCategory = 'All';
+      buyerSearchQuery = '';
+      document.getElementById('buyer-search-input').value = '';
+      renderCategoryPills();
+      renderBuyerCatalog();
+    };
+
+    window.selectProductSize = function (productId, sizeIdx) {
+      selectedSizeIndexByProduct[productId] = sizeIdx;
+      renderBuyerCatalog();
+    };
+
+    function renderBuyerCatalog() {
+      document.getElementById('catalog-loading').classList.add('hidden');
+      const grid = document.getElementById('buyer-product-grid');
+      const emptyEl = document.getElementById('catalog-empty');
+      const countLabel = document.getElementById('catalog-count-label');
+
+      const q = buyerSearchQuery.trim().toLowerCase();
+      const filtered = products.filter((p) => {
+        const matchCat = activeCategory === 'All' || p.category === activeCategory;
+        const sizesText = (p.sizes || []).map((s) => s.label).join(' ').toLowerCase();
+        const matchSearch =
+          !q ||
+          (p.name || '').toLowerCase().includes(q) ||
+          (p.category || '').toLowerCase().includes(q) ||
+          (p.description || '').toLowerCase().includes(q) ||
+          sizesText.includes(q);
+        return matchCat && matchSearch;
+      });
+
+      countLabel.textContent = `Showing ${filtered.length} of ${products.length} products`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      grid.innerHTML = filtered
+        .map((product) => {
+          const sizes = product.sizes && product.sizes.length ? product.sizes : [{ label: 'Standard', price: 0, inStock: true }];
+          const selIdx = Math.min(selectedSizeIndexByProduct[product.id] || 0, sizes.length - 1);
+          const currentSize = sizes[selIdx];
+
+          return `
+            <article class="bg-white rounded-2xl border border-walnut-200/90 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+              <div class="wood-hero-bg px-5 py-4 flex items-center justify-between">
+                <span class="px-2.5 py-1 rounded-lg bg-brass-500/20 border border-brass-400/30 text-brass-300 text-[11px] font-semibold tracking-wide uppercase">
+                  ${escapeHTML(product.category)}
+                </span>
+                <div class="w-11 h-11 rounded-xl bg-walnut-900/80 border border-brass-500/30 flex items-center justify-center">
+                  ${getCategorySVG(product.category)}
+                </div>
+              </div>
+
+              <div class="p-5 flex-1 flex flex-col">
+                <h4 class="font-serif text-lg font-bold text-charcoal-900 leading-snug">${escapeHTML(product.name)}</h4>
+                <p class="text-xs sm:text-sm text-walnut-600 mt-1.5 leading-relaxed">${escapeHTML(product.description)}</p>
+
+                <div class="mt-4">
+                  <p class="text-[11px] font-semibold uppercase tracking-wider text-walnut-500 mb-2">Select Size / Variant</p>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${sizes
+                      .map((sz, idx) => {
+                        const active = idx === selIdx;
+                        return `
+                          <button
+                            onclick="selectProductSize('${product.id}', ${idx})"
+                            class="px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                              active
+                                ? 'bg-charcoal-950 text-brass-300 border-charcoal-950 shadow-sm'
+                                : 'bg-walnut-50 text-walnut-800 border-walnut-200 hover:border-brass-500'
+                            } ${!sz.inStock ? 'opacity-60 line-through' : ''}"
+                          >
+                            ${escapeHTML(sz.label)}
+                          </button>
+                        `;
+                      })
+                      .join('')}
+                  </div>
+                </div>
+
+                <div class="mt-5 pt-4 border-t border-walnut-100 flex items-center justify-between gap-2">
+                  <div>
+                    <span class="text-[11px] text-walnut-500 block">Price (${escapeHTML(currentSize.label)})</span>
+                    <span class="text-xl font-bold text-charcoal-900">₹${Number(currentSize.price || 0).toLocaleString('en-IN')}</span>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${
+                    currentSize.inStock
+                      ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                      : 'bg-amber-50 text-amber-700 border border-amber-200'
+                  }">
+                    ${currentSize.inStock ? 'In Stock' : 'Out of Stock'}
+                  </span>
+                </div>
+
+                <button
+                  onclick="openEnquiryModal('${escapeAttr(product.name)}', '${escapeAttr(currentSize.label)} — ₹${Number(currentSize.price || 0).toLocaleString('en-IN')}')"
+                  class="mt-4 w-full py-2.5 rounded-xl brass-gradient text-charcoal-950 font-bold text-sm shadow-sm hover:opacity-95 transition flex items-center justify-center gap-2"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                  </svg>
+                  Enquire Now
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // ===========================================================
+    // ENQUIRY MODAL
+    // ===========================================================
+    window.openEnquiryModal = function (productName, sizeInfo) {
+      const box = document.getElementById('enquiry-selected-box');
+      const text = document.getElementById('enquiry-selected-text');
+      if (productName) {
+        currentEnquiryText = sizeInfo ? `${productName} (${sizeInfo})` : productName;
+        box.classList.remove('hidden');
+        text.textContent = currentEnquiryText;
+      } else {
+        currentEnquiryText = 'General Store Enquiry';
+        box.classList.add('hidden');
+      }
+      document.getElementById('enquiry-modal').classList.remove('hidden');
+    };
+
+    window.closeEnquiryModal = function () {
+      document.getElementById('enquiry-modal').classList.add('hidden');
+    };
+
+    // ===========================================================
+    // SECURE OWNER AUTHENTICATION (ONE-TIME SETUP + LOGIN + LOCKOUT)
+    // ===========================================================
+    function updateOwnerAuthUI() {
+      const loadingEl = document.getElementById('owner-auth-loading');
+      const setupEl = document.getElementById('owner-setup-screen');
+      const loginEl = document.getElementById('owner-login-screen');
+      const dashEl = document.getElementById('owner-dashboard-screen');
+      const logoutBtn = document.getElementById('owner-logout-btn');
+
+      loadingEl.classList.add('hidden');
+      setupEl.classList.add('hidden');
+      loginEl.classList.add('hidden');
+      dashEl.classList.add('hidden');
+      logoutBtn.classList.add('hidden');
+
+      if (!securityConfigLoaded) {
+        loadingEl.classList.remove('hidden');
+        return;
+      }
+
+      if (isOwnerAuthenticated) {
+        dashEl.classList.remove('hidden');
+        logoutBtn.classList.remove('hidden');
+        document.getElementById('owner-signed-in-id').textContent = signedInOwnerDisplay;
+        syncPhoneUI();
+        renderOwnerDashboard();
+      } else if (!ownerInitialized) {
+        setupEl.classList.remove('hidden');
+      } else {
+        loginEl.classList.remove('hidden');
+      }
+    }
+
+    window.switchOwnerTab = function (tab) {
+      const invTab = document.getElementById('owner-tab-inventory');
+      const setTab = document.getElementById('owner-tab-settings');
+      const invBtn = document.getElementById('tab-btn-inventory');
+      const setBtn = document.getElementById('tab-btn-settings');
+
+      if (tab === 'settings') {
+        invTab.classList.add('hidden');
+        setTab.classList.remove('hidden');
+        setBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-charcoal-950 text-brass-300 transition';
+        invBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-walnut-100 text-walnut-800 hover:bg-walnut-200 transition';
+      } else {
+        setTab.classList.add('hidden');
+        invTab.classList.remove('hidden');
+        invBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-charcoal-950 text-brass-300 transition';
+        setBtn.className = 'px-4 py-2 rounded-xl text-sm font-semibold bg-walnut-100 text-walnut-800 hover:bg-walnut-200 transition';
+      }
+    };
+
+    // Local fallback credentials (only used if Firebase is unavailable)
+    let localOwnerEmail = null;
+    let localOwnerPassword = null;
+
+    // 1. First-Time Owner Setup Handler
+    document.getElementById('owner-setup-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('owner-setup-error');
+      const btn = document.getElementById('owner-setup-submit-btn');
+      errEl.classList.add('hidden');
+
+      const rawId = document.getElementById('setup-identifier-input').value.trim();
+      const password = document.getElementById('setup-password-input').value;
+      const confirmPass = document.getElementById('setup-confirm-input').value;
+
+      const email = normalizeIdentifierToEmail(rawId);
+      if (!email) {
+        errEl.textContent = 'Please enter a valid mobile number (at least 7 digits) or email address.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (password.length < 8) {
+        errEl.textContent = 'Password must be at least 8 characters long.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (password !== confirmPass) {
+        errEl.textContent = 'Passwords do not match.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Creating Owner Account...';
+
+      try {
+        if (useFirestore && auth) {
+          // Double-check Firestore so registration can never be bypassed
+          const secSnap = await getDoc(getSecurityDocRef());
+          if (secSnap.exists() && secSnap.data().ownerInitialized === true) {
+            ownerInitialized = true;
+            updateOwnerAuthUI();
+            showToast('Owner account is already initialized. Please sign in.', 'error');
+            return;
+          }
+
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          currentUser = cred.user;
+          registeredOwnerUid = cred.user.uid;
+          ownerInitialized = true;
+
+          await setDoc(getSecurityDocRef(), {
+            ownerUid: cred.user.uid,
+            ownerInitialized: true,
+            createdAt: Date.now()
+          });
+
+          isOwnerAuthenticated = true;
+          signedInOwnerDisplay = rawId;
+          showToast('Owner account created & public registration locked!');
+          updateOwnerAuthUI();
+        } else {
+          // Local session fallback
+          localOwnerEmail = email;
+          localOwnerPassword = password;
+          ownerInitialized = true;
+          isOwnerAuthenticated = true;
+          signedInOwnerDisplay = rawId;
+          showToast('Owner account created (Local Session Mode).');
+          updateOwnerAuthUI();
+        }
+      } catch (err) {
+        console.error('Setup error:', err);
+        errEl.textContent = err.message || 'Could not create owner account. Please try again.';
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Complete One-Time Owner Setup';
+      }
+    });
+
+    // Brute-Force Lockout Helper
+    function triggerLockout() {
+      lockoutUntil = Date.now() + 60000;
+      const banner = document.getElementById('owner-lockout-banner');
+      const countdownEl = document.getElementById('lockout-countdown');
+      const submitBtn = document.getElementById('owner-login-submit-btn');
+
+      banner.classList.remove('hidden');
+      submitBtn.disabled = true;
+
+      if (lockoutTimerId) clearInterval(lockoutTimerId);
+      lockoutTimerId = setInterval(() => {
+        const remaining = Math.ceil((lockoutUntil - Date.now()) / 1000);
+        if (remaining <= 0) {
+          clearInterval(lockoutTimerId);
+          banner.classList.add('hidden');
+          submitBtn.disabled = false;
+          failedLoginAttempts = 0;
+        } else {
+          countdownEl.textContent = remaining;
+        }
+      }, 500);
+    }
+
+    // 2. Secure Owner Login Handler
+    document.getElementById('owner-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (Date.now() < lockoutUntil) return;
+
+      const errEl = document.getElementById('owner-login-error');
+      const btn = document.getElementById('owner-login-submit-btn');
+      errEl.classList.add('hidden');
+
+      const rawId = document.getElementById('owner-identifier-input').value.trim();
+      const password = document.getElementById('owner-password-input').value;
+      const email = normalizeIdentifierToEmail(rawId);
+
+      if (!email) {
+        errEl.textContent = 'Please enter a valid mobile number or email.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Verifying...';
+
+      try {
+        if (useFirestore && auth) {
+          const cred = await signInWithEmailAndPassword(auth, email, password);
+          // Verify UID matches the registered store owner
+          if (registeredOwnerUid && cred.user.uid !== registeredOwnerUid) {
+            await signOut(auth);
+            await signInAnonymously(auth);
+            throw new Error('This account is not the authorized store owner.');
+          }
+          currentUser = cred.user;
+          failedLoginAttempts = 0;
+          isOwnerAuthenticated = true;
+          signedInOwnerDisplay = rawId;
+          document.getElementById('owner-password-input').value = '';
+          showToast('Signed in to Preenal Owner Portal!');
+          updateOwnerAuthUI();
+        } else {
+          if (email === localOwnerEmail && password === localOwnerPassword) {
+            failedLoginAttempts = 0;
+            isOwnerAuthenticated = true;
+            signedInOwnerDisplay = rawId;
+            document.getElementById('owner-password-input').value = '';
+            showToast('Signed in to Owner Portal!');
+            updateOwnerAuthUI();
+          } else {
+            throw new Error('Invalid credentials.');
+          }
+        }
+      } catch (err) {
+        failedLoginAttempts++;
+        const remainingTries = Math.max(0, 5 - failedLoginAttempts);
+        if (failedLoginAttempts >= 5) {
+          errEl.classList.add('hidden');
+          triggerLockout();
+        } else {
+          errEl.textContent = `Invalid credentials. ${remainingTries} attempt${remainingTries === 1 ? '' : 's'} remaining before 60s lockout.`;
+          errEl.classList.remove('hidden');
+        }
+      } finally {
+        if (Date.now() >= lockoutUntil) {
+          btn.disabled = false;
+        }
+        btn.textContent = 'Sign In to Owner Dashboard';
+      }
+    });
+
+    // 3. Sign Out Handler (re-authenticates anonymously for Buyer Catalog)
+    window.logoutOwner = async function () {
+      isOwnerAuthenticated = false;
+      signedInOwnerDisplay = '';
+      if (useFirestore && auth) {
+        try {
+          await signOut(auth);
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        } catch (err) {
+          console.error('Sign out error:', err);
+        }
+      }
+      updateOwnerAuthUI();
+      showToast('Signed out securely.');
+    };
+
+    // 4. Settings: Update Public Enquiry Phone Numbers
+    document.getElementById('settings-phones-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const p1 = document.getElementById('setting-phone-primary').value.trim();
+      const p2 = document.getElementById('setting-phone-secondary').value.trim();
+      if (!p1 || !p2) return;
+
+      window.storePhones.primary = p1;
+      window.storePhones.secondary = p2;
+      syncPhoneUI();
+
+      try {
+        if (useFirestore && currentUser) {
+          await setDoc(
+            getSettingsDocRef(),
+            { primaryPhone: p1, secondaryPhone: p2, updatedAt: Date.now() },
+            { merge: true }
+          );
+        }
+        showToast('Public enquiry phone numbers updated!');
+      } catch (err) {
+        console.error('Error saving phone numbers:', err);
+        showToast('Failed to save phone numbers.', 'error');
+      }
+    });
+
+    // 5. Settings: Change Owner Password (with Re-Authentication)
+    document.getElementById('settings-password-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('password-change-error');
+      errEl.classList.add('hidden');
+
+      const currentPass = document.getElementById('current-password-input').value;
+      const newPass = document.getElementById('new-password-input').value;
+      const confirmPass = document.getElementById('confirm-new-password-input').value;
+
+      if (newPass.length < 8) {
+        errEl.textContent = 'New password must be at least 8 characters.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (newPass !== confirmPass) {
+        errEl.textContent = 'New passwords do not match.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      try {
+        if (useFirestore && auth && auth.currentUser && auth.currentUser.email) {
+          const credential = EmailAuthProvider.credential(auth.currentUser.email, currentPass);
+          await reauthenticateWithCredential(auth.currentUser, credential);
+          await updatePassword(auth.currentUser, newPass);
+        } else {
+          if (currentPass !== localOwnerPassword) {
+            throw new Error('Current password is incorrect.');
+          }
+          localOwnerPassword = newPass;
+        }
+        document.getElementById('settings-password-form').reset();
+        showToast('Owner password updated successfully!');
+      } catch (err) {
+        console.error('Password change error:', err);
+        errEl.textContent = err.message || 'Could not update password. Check your current password.';
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    function renderOwnerDashboard() {
+      if (!isOwnerAuthenticated) return;
+
+      // Update stats
+      let totalSizes = 0;
+      let inStockSizes = 0;
+      products.forEach((p) => {
+        (p.sizes || []).forEach((s) => {
+          totalSizes++;
+          if (s.inStock) inStockSizes++;
+        });
+      });
+
+      document.getElementById('stat-total-products').textContent = products.length;
+      document.getElementById('stat-total-sizes').textContent = totalSizes;
+      document.getElementById('stat-instock-sizes').textContent = inStockSizes;
+      document.getElementById('stat-outstock-sizes').textContent = totalSizes - inStockSizes;
+
+      const q = ownerSearchQuery.trim().toLowerCase();
+      const filtered = products.filter((p) => {
+        const sizesText = (p.sizes || []).map((s) => s.label).join(' ').toLowerCase();
+        return (
+          !q ||
+          (p.name || '').toLowerCase().includes(q) ||
+          (p.category || '').toLowerCase().includes(q) ||
+          sizesText.includes(q)
+        );
+      });
+
+      const list = document.getElementById('owner-product-list');
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="col-span-full bg-white rounded-2xl border border-walnut-200 p-8 text-center text-sm text-walnut-600">No products found. Click "Add Product" to create one.</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered
+        .map((product) => {
+          const sizes = product.sizes || [];
+          return `
+            <div class="bg-white rounded-2xl border border-walnut-200 p-5 shadow-sm flex flex-col justify-between gap-4">
+              <div>
+                <div class="flex items-start justify-between gap-3">
+                  <div>
+                    <span class="inline-block px-2 py-0.5 rounded-md bg-walnut-100 text-walnut-800 text-[11px] font-semibold uppercase">
+                      ${escapeHTML(product.category)}
+                    </span>
+                    <h4 class="font-serif text-lg font-bold text-charcoal-900 mt-1">${escapeHTML(product.name)}</h4>
+                  </div>
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button
+                      onclick="openProductModal('${product.id}')"
+                      class="px-3 py-1.5 rounded-lg bg-walnut-100 hover:bg-walnut-200 text-walnut-900 text-xs font-semibold transition"
+                    >
+                      Edit
+                    </button>
+                    <button
+                      onclick="openDeleteModal('${product.id}', '${escapeAttr(product.name)}')"
+                      class="px-3 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold transition"
+                    >
+                      Delete
+                    </button>
+                  </div>
+                </div>
+                <p class="text-xs text-walnut-600 mt-1.5">${escapeHTML(product.description)}</p>
+
+                <!-- Size Variants with Quick Stock Toggle -->
+                <div class="mt-4 space-y-2">
+                  ${sizes
+                    .map(
+                      (sz, idx) => `
+                    <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-walnut-50 border border-walnut-200/70 text-xs">
+                      <div class="flex items-center gap-2 font-semibold text-charcoal-900">
+                        <span>${escapeHTML(sz.label)}</span>
+                        <span class="text-walnut-400">&bull;</span>
+                        <span>₹${Number(sz.price || 0).toLocaleString('en-IN')}</span>
+                      </div>
+                      <button
+                        onclick="toggleSizeStock('${product.id}', ${idx})"
+                        class="px-2.5 py-1 rounded-full font-semibold transition ${
+                          sz.inStock
+                            ? 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200'
+                            : 'bg-amber-100 text-amber-800 hover:bg-amber-200'
+                        }"
+                      >
+                        ${sz.inStock ? 'In Stock' : 'Out of Stock'}
+                      </button>
+                    </div>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // ===========================================================
+    // ADD / EDIT / DELETE PRODUCT & SIZE SUBCATEGORIES
+    // ===========================================================
+    window.addSizeRow = function (label = '', price = '', inStock = true) {
+      const container = document.getElementById('size-rows-container');
+      const row = document.createElement('div');
+      row.className = 'size-row grid grid-cols-12 gap-2 items-center bg-walnut-50 p-2 rounded-xl border border-walnut-200';
+      row.innerHTML = `
+        <input
+          type="text"
+          placeholder="Size (e.g. 18mm)"
+          value="${escapeAttr(label)}"
+          required
+          class="size-label col-span-5 px-2.5 py-2 rounded-lg bg-white border border-walnut-200 text-xs focus:outline-none focus:ring-2 focus:ring-brass-500"
+        />
+        <input
+          type="number"
+          min="0"
+          step="1"
+          placeholder="Price ₹"
+          value="${price !== '' ? Number(price) : ''}"
+          required
+          class="size-price col-span-3 px-2.5 py-2 rounded-lg bg-white border border-walnut-200 text-xs focus:outline-none focus:ring-2 focus:ring-brass-500"
+        />
+        <label class="col-span-3 flex items-center gap-1.5 text-xs text-walnut-800 cursor-pointer select-none justify-center">
+          <input type="checkbox" class="size-stock accent-charcoal-900 rounded" ${inStock ? 'checked' : ''} />
+          <span>In Stock</span>
+        </label>
+        <button
+          type="button"
+          onclick="this.closest('.size-row').remove()"
+          class="col-span-1 text-red-500 hover:text-red-700 font-bold text-sm flex items-center justify-center"
+          title="Remove size"
+        >
+          &times;
+        </button>
+      `;
+      container.appendChild(row);
+    };
+
+    window.openProductModal = function (productId) {
+      const modal = document.getElementById('product-modal');
+      const title = document.getElementById('product-modal-title');
+      const idInput = document.getElementById('edit-product-id');
+      const nameInput = document.getElementById('prod-name');
+      const catInput = document.getElementById('prod-category');
+      const descInput = document.getElementById('prod-description');
+      const sizeContainer = document.getElementById('size-rows-container');
+
+      sizeContainer.innerHTML = '';
+
+      if (productId) {
+        const prod = products.find((p) => p.id === productId);
+        if (!prod) return;
+        title.textContent = 'Edit Product';
+        idInput.value = prod.id;
+        nameInput.value = prod.name || '';
+        catInput.value = prod.category || 'Plywood';
+        descInput.value = prod.description || '';
+        (prod.sizes || []).forEach((s) => addSizeRow(s.label, s.price, s.inStock));
+      } else {
+        title.textContent = 'Add New Product';
+        idInput.value = '';
+        nameInput.value = '';
+        catInput.value = 'Plywood';
+        descInput.value = '';
+        addSizeRow('', '', true);
+      }
+
+      modal.classList.remove('hidden');
+    };
+
+    window.closeProductModal = function () {
+      document.getElementById('product-modal').classList.add('hidden');
+    };
+
+    document.getElementById('product-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('edit-product-id').value;
+      const name = document.getElementById('prod-name').value.trim();
+      const category = document.getElementById('prod-category').value;
+      const description = document.getElementById('prod-description').value.trim();
+
+      const sizeRows = Array.from(document.querySelectorAll('#size-rows-container .size-row'));
+      const sizes = sizeRows
+        .map((row) => ({
+          label: row.querySelector('.size-label').value.trim(),
+          price: Number(row.querySelector('.size-price').value) || 0,
+          inStock: row.querySelector('.size-stock').checked
+        }))
+        .filter((s) => s.label);
+
+      if (sizes.length === 0) {
+        showToast('Please add at least one size subcategory.', 'error');
+        return;
+      }
+
+      const payload = { name, category, description, sizes, updatedAt: Date.now() };
+
+      try {
+        if (useFirestore && currentUser) {
+          if (id) {
+            await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id), payload);
+            showToast('Product updated live!');
+          } else {
+            await addDoc(getProductsCollectionRef(), { ...payload, createdAt: Date.now() });
+            showToast('New product added to catalog!');
+          }
+        } else {
+          if (id) {
+            products = products.map((p) => (p.id === id ? { ...p, ...payload } : p));
+            showToast('Product updated!');
+          } else {
+            products.unshift({ id: 'local-' + Date.now(), ...payload, createdAt: Date.now() });
+            showToast('New product added!');
+          }
+          renderAllViews();
+        }
+        closeProductModal();
+      } catch (err) {
+        console.error('Save error:', err);
+        showToast('Failed to save product.', 'error');
+      }
+    });
+
+    window.toggleSizeStock = async function (productId, sizeIdx) {
+      const prod = products.find((p) => p.id === productId);
+      if (!prod || !prod.sizes || !prod.sizes[sizeIdx]) return;
+
+      const updatedSizes = prod.sizes.map((s, i) => (i === sizeIdx ? { ...s, inStock: !s.inStock } : s));
+
+      try {
+        if (useFirestore && currentUser) {
+          await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', productId), {
+            sizes: updatedSizes,
+            updatedAt: Date.now()
+          });
+        } else {
+          products = products.map((p) => (p.id === productId ? { ...p, sizes: updatedSizes } : p));
+          renderAllViews();
+        }
+        showToast('Stock status updated.');
+      } catch (err) {
+        console.error('Toggle stock error:', err);
+        showToast('Could not update stock.', 'error');
+      }
+    };
+
+    window.openDeleteModal = function (productId, productName) {
+      pendingDeleteId = productId;
+      document.getElementById('delete-modal-text').textContent = `Delete "${productName}"? This removes it from the live buyer catalog immediately.`;
+      document.getElementById('delete-modal').classList.remove('hidden');
+    };
+
+    window.closeDeleteModal = function () {
+      pendingDeleteId = null;
+      document.getElementById('delete-modal').classList.add('hidden');
+    };
+
+    document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
+      if (!pendingDeleteId) return;
+      const id = pendingDeleteId;
+      closeDeleteModal();
+      try {
+        if (useFirestore && currentUser) {
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id));
+        } else {
+          products = products.filter((p) => p.id !== id);
+          renderAllViews();
+        }
+        showToast('Product deleted.');
+      } catch (err) {
+        console.error('Delete error:', err);
+        showToast('Failed to delete product.', 'error');
+      }
+    });
+
+    // ===========================================================
+    // SEARCH LISTENERS & HELPERS
+    // ===========================================================
+    document.getElementById('buyer-search-input').addEventListener('input', (e) => {
+      buyerSearchQuery = e.target.value;
+      renderBuyerCatalog();
+    });
+
+    document.getElementById('owner-search-input').addEventListener('input', (e) => {
+      ownerSearchQuery = e.target.value;
+      renderOwnerDashboard();
+    });
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+    }
+
+    function renderAllViews() {
+      renderCategoryPills();
+      renderBuyerCatalog();
+      if (isOwnerAuthenticated) {
+        renderOwnerDashboard();
+      }
+    }
+
+    // Boot application
+    applyPortalView();
+    renderCategoryPills();
+    initFirebase();
+  </script>
+</body>
+</html>
